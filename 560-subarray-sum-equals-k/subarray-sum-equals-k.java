@@ -1,30 +1,25 @@
 class Solution {
-    public int subarraySum(int[] nums, int k) {
-       if(nums.length==1 && nums[0]==k){
-        return 1;
-       }
-
-        int  prefixSum[] = new int[nums.length+1] ;
-        int n = nums.length-1;
+    public int subarraySum(int[] arr, int k) {
+       
+        HashMap<Integer,Integer> map = new HashMap<>();
+        int sum = 0 ;
         int count = 0;
-
-        
-
-        for(int i = 1 ; i<=nums.length ; i++){
-            prefixSum[i] = prefixSum[i-1] + nums[i-1];        
-        }
-
-        for(int i =0 ;i< prefixSum.length ;i++){
-            System.out.println(prefixSum[i]+" ");
-        }
-
-      for (int i = 0; i < prefixSum.length; i++) {
-            for (int j = i + 1; j < prefixSum.length; j++) {
-                if (prefixSum[j] - prefixSum[i] == k) {
-                    count++;
-                }
+        for(int i = 0 ; i<arr.length ;i++){
+            
+            sum += arr[i];
+            
+            if(sum==k){
+                count++;
             }
+            
+            if(map.containsKey(sum-k)){
+                
+                count += map.get(sum-k);
+            }
+            
+            map.put(sum,map.getOrDefault(sum,0)+1);
         }
+        
         return count;
         
     }
