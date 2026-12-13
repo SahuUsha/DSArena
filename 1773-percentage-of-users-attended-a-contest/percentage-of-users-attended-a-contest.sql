@@ -1,7 +1,9 @@
 # Write your MySQL query statement below
-select r.contest_id , Round(
-     count(r.contest_id)*100/ (select count(*) from users),2
-) as percentage
-from Register r 
-group by r.contest_id
-order by percentage DESC , contest_id ASC;
+
+
+select c.contest_id,
+   Round( count(c.contest_id)*100.0/(select count(*) from users),2) as percentage
+   from Register c join users u on c.user_id = u.user_id
+   group by c.contest_id
+   order by Round( count(c.contest_id)*100.0/(select count(*) from users),2) Desc, c.contest_id ; 
+  
