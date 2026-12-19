@@ -1,4 +1,4 @@
-/*
+/* Structure of a Linked List node
 class Node {
     int data;
     Node next;
@@ -7,33 +7,35 @@ class Node {
         data = d;
         next = null;
     }
-}
-*/
+}*/
 
 class Solution {
     public Node intersectPoint(Node head1, Node head2) {
         // code here
-        Node list1 = head1;
-        Node list2 = head2;
+        
+        if(head1==null ) return head1;
+        if(head2==null) return head2;
         
         
-        while(true){
-            if(list1==null){
-                list1=head2;
+        Node first = head1;
+        Node second = head2;
+        
+        while(first!=second){
+            
+            if(first==null){
+                first = head2;
             }
             
-            if(list2==null){
-                list2 = head1;
+            if(second==null){
+                second = head1;
             }
             
-            if(list1==list2){
-                return list1;
-            }
+            first = first.next;
             
-            list1 = list1.next;
-            list2 = list2.next;
+            second = second.next;
         }
         
-
+        return first;
+        
     }
 }
