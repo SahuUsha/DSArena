@@ -1,0 +1,6 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/kth-largest-element5034/1">Kth Largest</a></h2><h3>Difficulty Level : Difficulty: Medium</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p><span style="font-size: 14pt;">Given an array <strong>arr[]</strong> and a number <strong>k</strong>. The task is to find the k<sup>th</sup> largest element in the array.</span></p><p><span style="font-size: 14pt;"><strong>Examples:</strong></span></p><pre><span style="font-size: 14pt;"><strong>Input: </strong>arr[] = [3, 5, 4, 2, 9], k = 3
+<strong>Output: </strong>4<strong>
+Explanation: </strong>Third largest element in the array is 4.
+</span></pre><pre><span style="font-size: 14pt;"><strong>Input: </strong>arr[] = [4, 3, 7, 6, 5], k = 5
+<strong>Output: </strong>3<strong>
+Explanation: </strong>Fifth largest element in the array is 3.</span></pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Heap</code>&nbsp;<code>STL</code>&nbsp;
