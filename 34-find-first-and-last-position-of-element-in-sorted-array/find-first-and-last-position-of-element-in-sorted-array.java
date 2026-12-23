@@ -1,62 +1,63 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
+        
+        int low =  firstOccurance(nums,target);
+        int high = lastOccurance(nums,target);
 
-        int[] res ={-1,-1};
-
-        int first = firstOcurrence(nums, target);
-        if(first == -1) return res;
-        int last = lastOcurrence(nums,target);
-
-
-        res[0] = first;
-        res[1] = last;
-
-        return res;
+        return new int[]{low,high};
     }
-    public int firstOcurrence(int[] arr ,int target){
 
-        int n = arr.length;
+    public int firstOccurance(int []arr , int target){
 
-        int low = 0;
-        int high = n-1;
-        int first =-1;
+        int low =0;
+        int high = arr.length-1;
+        int ans =-1;
 
         while(low<=high){
-            int mid = (low + high) / 2;
+
+            int mid = (low+high)/2;
+
             if(arr[mid]==target){
-                first = mid;
-               high = mid -1;
+                ans = mid;
+                high = mid-1;
             }
-            else if(arr[mid]<target){
-                low = mid +1;
+
+            if(arr[mid]<target){
+                low = mid+1;
             }else{
                 high = mid -1;
             }
         }
-     return first;
+
+        return ans;
+
     }
+     public int lastOccurance(int []arr , int target){
 
-
-     public int lastOcurrence(int[] arr ,int target){
-
-        int n = arr.length;
-
-        int low = 0;
-        int high = n-1;
-        int last =-1;
+        int low =0;
+        int high = arr.length-1;
+        int ans =-1;
 
         while(low<=high){
-            int mid = (low + high) / 2;
+
+            int mid = (low+high)/2;
+
             if(arr[mid]==target){
-                last= mid;
-                low = mid +1;
+                ans = mid;
+                low = mid+1;
             }
-            else if(arr[mid]<target){
-                low = mid +1;
-            }else{
+
+            if(arr[mid]>target){
                 high = mid -1;
+                
+            }else{
+                low = mid+1;
             }
         }
-     return last;
+
+        return ans;
+
     }
+
+
 }
