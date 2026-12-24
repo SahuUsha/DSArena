@@ -10,8 +10,6 @@ class Solution {
         //                 maxProfit = profit;
         //             }
         //        }
-               
-
         // }
         // return maxProfit; 
         int buy = prices[0] ;
