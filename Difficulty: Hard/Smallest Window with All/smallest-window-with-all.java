@@ -1,50 +1,69 @@
+import java.util.*;
+
 class Solution {
     public static String minWindow(String s, String p) {
-        // code here
-        
-        HashMap<Character, Integer> tmap = new HashMap<>();
-        Set<Character> set = new HashSet<>();
-        int minlen = Integer.MAX_VALUE;
-        int start = 0;
-        int l =0,  r=0;
-        for(int i = 0 ; i<p.length() ;i++){
-            tmap.put(p.charAt(i),tmap.getOrDefault(p.charAt(i),0)+1);
-            set.add(p.charAt(i));
+
+        if (s.length() < p.length()) {
+            return "";
         }
+
+        HashMap<Character, Integer> map = new HashMap<>();
+
         
-        while(r<s.length()){
-            
-            if(tmap.containsKey(s.charAt(r))){
-                tmap.put(s.charAt(r) , tmap.get(s.charAt(r))-1);
-                
-                if(tmap.get(s.charAt(r))==0){
-                    set.remove(s.charAt(r));
+        for (int i = 0; i < p.length(); i++) {
+            char ch = p.charAt(i);
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        int l = 0;
+        int cnt = 0;
+
+        int minLen = Integer.MAX_VALUE;
+        int start = 0;
+
+        
+        for (int r = 0; r < s.length(); r++) {
+
+            char ch = s.charAt(r);
+
+            if (map.containsKey(ch)) {
+
+                if (map.get(ch) > 0) {
+                    cnt++;
                 }
+
+                map.put(ch, map.get(ch) - 1);
             }
+
             
-            while(l <= r && set.size()==0){
-                
-                if(r-l+1<minlen){
-                    minlen = r-l+1;
+            while (cnt == p.length()) {
+
+           
+                if (r - l + 1 < minLen) {
+                    minLen = r - l + 1;
                     start = l;
                 }
-                
-                if(tmap.containsKey(s.charAt(l))){
-                    
-                    if(tmap.get(s.charAt(l))==0){
-                       tmap.put(s.charAt(l),tmap.getOrDefault(s.charAt(l),0)+1);
-                       set.add(s.charAt(l)); 
-                    }else{
-                        tmap.put(s.charAt(l),tmap.getOrDefault(s.charAt(l),0)+1);
+
+                char left = s.charAt(l);
+
+                if (map.containsKey(left)) {
+
+                    map.put(left, map.get(left) + 1);
+
+                    if (map.get(left) > 0) {
+                        cnt--;
                     }
                 }
-                
+
                 l++;
             }
-            r++;
         }
-        return minlen == Integer.MAX_VALUE
-        ? ""
-        : s.substring(start, start + minlen);
+
+       
+        if (minLen == Integer.MAX_VALUE) {
+            return "";
+        }
+
+        return s.substring(start, start + minLen);
     }
 }
